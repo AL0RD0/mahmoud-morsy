@@ -1,0 +1,1980 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahmoud Morsy | Web Designer & Data Analyst</title>
+    <meta name="description"
+        content="Mahmoud Morsy — Expert Web Designer & Data Analyst with 5+ years of experience crafting high-end digital experiences where aesthetics meet data-driven functionality.">
+    <meta name="keywords" content="Mahmoud Morsy, Web Designer, Data Analyst, UI/UX, Dashboard, Frontend Developer">
+    <meta name="author" content="Mahmoud Morsy">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Mahmoud Morsy | Web Designer & Data Analyst">
+    <meta property="og:description" content="Expert Web Designer & Data Analyst crafting high-end digital experiences.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mahmoudmorsy.dev">
+    <meta property="og:image" content="https://mahmoudmorsy.dev/preview.jpg">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Mahmoud Morsy | Web Designer & Data Analyst">
+    <meta name="twitter:description"
+        content="Expert Web Designer & Data Analyst crafting high-end digital experiences.">
+
+    <!-- Favicon placeholder -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23c5a059'/><text y='.9em' font-size='60' x='50%' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'>M</text></svg>">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=Cairo:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
+
+    <style>
+        :root {
+            --bg: #f8f6f1;
+            --bg2: #efeae0;
+            --nav-bg: #1c1917;
+            --nav-text: #f5f0e8;
+            --text: #1c1917;
+            --text-muted: #78716c;
+            --gold: #c5a059;
+            --gold-light: #e8cc8a;
+            --gold-dark: #9a7a3a;
+            --card: #ffffff;
+            --border: rgba(28, 25, 23, 0.1);
+            --red: #c0392b;
+            --ease: cubic-bezier(0.23, 1, 0.32, 1);
+            --trans: all 0.45s var(--ease);
+        }
+
+        body.dark {
+            --bg: #0f0e0c;
+            --bg2: #1a1814;
+            --nav-bg: #f5f0e8;
+            --nav-text: #1c1917;
+            --text: #f0ebe3;
+            --text-muted: #a8a29e;
+            --card: #1c1917;
+            --border: rgba(245, 240, 232, 0.1);
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Sans', 'Cairo', sans-serif;
+            transition: background 0.5s, color 0.5s;
+            overflow-x: hidden;
+        }
+
+        body.rtl {
+            direction: rtl;
+            font-family: 'Cairo', 'DM Sans', sans-serif;
+        }
+
+        /* ───── NOISE TEXTURE ───── */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        /* ───── HEADER ───── */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .nav-wrap {
+            background: var(--nav-bg);
+            width: 95%;
+            max-width: 1200px;
+            padding: 0.75rem 2rem;
+            border-radius: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.18);
+            transition: var(--trans);
+        }
+
+        .logo {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.4rem;
+            color: var(--nav-text);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        nav {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--nav-text);
+            text-decoration: none;
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            opacity: 0.75;
+            transition: 0.25s;
+        }
+
+        nav a:hover {
+            opacity: 1;
+            background: rgba(197, 160, 89, 0.15);
+            color: var(--gold);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .btn-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(197, 160, 89, 0.5);
+            background: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--nav-text);
+            font-size: 1rem;
+            transition: var(--trans);
+        }
+
+        .btn-icon:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            transform: rotate(15deg);
+        }
+
+        .btn-outline {
+            padding: 8px 18px;
+            border-radius: 8px;
+            border: 1.5px solid rgba(197, 160, 89, 0.5);
+            background: none;
+            color: var(--nav-text);
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.25s;
+            font-family: inherit;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .btn-primary {
+            padding: 9px 22px;
+            border-radius: 8px;
+            background: var(--gold);
+            color: #fff;
+            border: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--trans);
+            font-family: inherit;
+        }
+
+        .btn-primary:hover {
+            background: var(--gold-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(197, 160, 89, 0.4);
+        }
+
+        /* ───── HERO ───── */
+        #hero {
+            min-height: 100vh;
+            padding: 140px 8% 80px;
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text {
+            flex: 1.2;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(197, 160, 89, 0.12);
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            color: var(--gold);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        .hero-tag::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--gold);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1)
+            }
+
+            50% {
+                opacity: 0.5;
+                transform: scale(1.5)
+            }
+        }
+
+        .hero-text h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(2.8rem, 5vw, 4.5rem);
+            line-height: 1.1;
+            letter-spacing: -1px;
+            margin-bottom: 24px;
+        }
+
+        .hero-text h1 em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .hero-text p {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            max-width: 480px;
+            margin-bottom: 36px;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 48px;
+        }
+
+        .btn-hero {
+            padding: 14px 36px;
+            border-radius: 10px;
+            background: var(--gold);
+            color: #fff;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: var(--trans);
+            font-family: inherit;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-hero:hover {
+            background: var(--gold-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(197, 160, 89, 0.4);
+        }
+
+        .btn-hero-ghost {
+            padding: 14px 36px;
+            border-radius: 10px;
+            background: none;
+            border: 1.5px solid var(--border);
+            color: var(--text);
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: inherit;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-hero-ghost:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 36px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item .num {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2rem;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .stat-item .lbl {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        .hero-visual {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .avatar-wrap {
+            position: relative;
+            width: 280px;
+            height: 280px;
+        }
+
+        .avatar-ring {
+            position: absolute;
+            inset: -12px;
+            border-radius: 40% 60% 60% 40% / 40% 40% 60% 60%;
+            border: 2px solid rgba(197, 160, 89, 0.3);
+            animation: morph 8s ease-in-out infinite;
+        }
+
+        .avatar-ring2 {
+            position: absolute;
+            inset: -24px;
+            border-radius: 60% 40% 40% 60% / 60% 60% 40% 40%;
+            border: 1px solid rgba(197, 160, 89, 0.15);
+            animation: morph 12s ease-in-out infinite reverse;
+        }
+
+        @keyframes morph {
+
+            0%,
+            100% {
+                border-radius: 40% 60% 60% 40% / 40% 40% 60% 60%;
+            }
+
+            33% {
+                border-radius: 60% 40% 40% 60% / 60% 40% 60% 40%;
+            }
+
+            66% {
+                border-radius: 40% 60% 60% 40% / 60% 60% 40% 40%;
+            }
+        }
+
+        .avatar-box {
+            width: 100%;
+            height: 100%;
+            border-radius: 40% 60% 60% 40% / 40% 40% 60% 60%;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'DM Serif Display', serif;
+            font-size: 4rem;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+            animation: morph 8s ease-in-out infinite;
+            box-shadow: 0 20px 60px rgba(197, 160, 89, 0.3);
+        }
+
+        .avatar-box::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom right, rgba(255, 255, 255, 0.2), transparent);
+        }
+
+        .social-bar {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: var(--trans);
+        }
+
+        .social-link:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(197, 160, 89, 0.2);
+        }
+
+        /* ───── SECTIONS COMMON ───── */
+        section {
+            padding: 100px 8%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(2rem, 3.5vw, 3rem);
+            line-height: 1.15;
+            letter-spacing: -0.5px;
+            margin-bottom: 16px;
+        }
+
+        .section-title em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .section-sub {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.7;
+            max-width: 520px;
+        }
+
+        .section-head {
+            margin-bottom: 60px;
+        }
+
+        /* ───── SKILLS ───── */
+        #skills {
+            background: var(--bg2);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .skill-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            transition: var(--trans);
+            cursor: default;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--gold);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .skill-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: rgba(197, 160, 89, 0.12);
+            border: 1px solid rgba(197, 160, 89, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            color: var(--gold);
+            margin-bottom: 16px;
+        }
+
+        .skill-card h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .skill-card p {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .skill-bar {
+            height: 3px;
+            background: var(--border);
+            border-radius: 2px;
+            margin-top: 14px;
+        }
+
+        .skill-bar-fill {
+            height: 100%;
+            border-radius: 2px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+            transition: width 1.2s var(--ease);
+        }
+
+        /* ───── PROJECTS ───── */
+        #projects {
+            background: var(--bg);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .project-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: var(--trans);
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.1);
+            border-color: rgba(197, 160, 89, 0.3);
+        }
+
+        .project-thumb {
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .project-thumb.t1 {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+        }
+
+        .project-thumb.t2 {
+            background: linear-gradient(135deg, #0f3460, #533483);
+        }
+
+        .project-thumb.t3 {
+            background: linear-gradient(135deg, #1b1b2f, #2c3e50);
+        }
+
+        .project-mock {
+            width: 80%;
+            height: 75%;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: rgba(197, 160, 89, 0.8);
+        }
+
+        .project-tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            padding: 20px 20px 0;
+        }
+
+        .tag {
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            padding: 4px 10px;
+            border-radius: 50px;
+            background: rgba(197, 160, 89, 0.1);
+            color: var(--gold);
+            border: 1px solid rgba(197, 160, 89, 0.2);
+        }
+
+        .project-body {
+            padding: 16px 20px 24px;
+        }
+
+        .project-body h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .project-body p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        .project-link {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--gold);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.25s;
+        }
+
+        .project-link:hover {
+            gap: 10px;
+        }
+
+        /* ───── TESTIMONIALS ───── */
+        #testimonials {
+            background: var(--bg2);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .testi-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 28px;
+            position: relative;
+            transition: var(--trans);
+        }
+
+        .testi-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(197, 160, 89, 0.3);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .testi-quote {
+            font-size: 3rem;
+            line-height: 1;
+            color: var(--gold);
+            font-family: 'DM Serif Display', serif;
+            margin-bottom: 12px;
+            opacity: 0.6;
+        }
+
+        .testi-text {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.75;
+            margin-bottom: 20px;
+        }
+
+        .testi-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .testi-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 0.85rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .testi-info strong {
+            font-size: 0.9rem;
+            display: block;
+        }
+
+        .testi-info span {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .stars {
+            color: var(--gold);
+            font-size: 0.75rem;
+            margin-bottom: 6px;
+        }
+
+        /* ───── ABOUT ───── */
+        #about {
+            background: var(--bg);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-visual {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .about-stat-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            transition: var(--trans);
+        }
+
+        .about-stat-card:hover {
+            border-color: var(--gold);
+            transform: scale(1.03);
+        }
+
+        .about-stat-card:first-child {
+            grid-column: span 2;
+            background: var(--gold);
+            border-color: var(--gold);
+        }
+
+        .about-stat-card:first-child .stat-num {
+            color: #fff;
+        }
+
+        .about-stat-card:first-child .stat-lbl {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .stat-num {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2.4rem;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .stat-lbl {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+            font-weight: 500;
+        }
+
+        .about-text h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2.4rem;
+            letter-spacing: -0.5px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .about-text h2 em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 16px;
+            font-size: 0.95rem;
+        }
+
+        .cv-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 32px;
+            border-radius: 10px;
+            background: var(--gold);
+            color: #fff;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: var(--trans);
+            margin-top: 24px;
+            text-decoration: none;
+            font-family: inherit;
+        }
+
+        .cv-btn:hover {
+            background: var(--gold-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(197, 160, 89, 0.4);
+        }
+
+        /* ───── CONTACT ───── */
+        #contact {
+            background: var(--bg2);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .contact-info h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .contact-info h2 em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .contact-info p {
+            color: var(--text-muted);
+            line-height: 1.8;
+            font-size: 0.95rem;
+            margin-bottom: 36px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .contact-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            flex-shrink: 0;
+            background: rgba(197, 160, 89, 0.1);
+            border: 1px solid rgba(197, 160, 89, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 1.1rem;
+        }
+
+        .contact-item .ci-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .contact-item .ci-value {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .contact-form {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 36px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+        }
+
+        .form-input {
+            padding: 12px 16px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border);
+            background: var(--bg);
+            color: var(--text);
+            font-size: 0.9rem;
+            font-family: inherit;
+            transition: 0.25s;
+            outline: none;
+        }
+
+        .form-input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.1);
+        }
+
+        textarea.form-input {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            background: var(--gold);
+            color: #fff;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: var(--trans);
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .form-submit:hover {
+            background: var(--gold-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(197, 160, 89, 0.4);
+        }
+
+        /* Toast notification */
+        #toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: var(--nav-bg);
+            color: var(--nav-text);
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+            transition: transform 0.4s var(--ease);
+            z-index: 9999;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        #toast i {
+            color: var(--gold);
+        }
+
+        /* ───── FOOTER ───── */
+        footer {
+            background: var(--nav-bg);
+            color: var(--nav-text);
+            padding: 50px 8% 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand .logo {
+            display: block;
+            font-size: 1.5rem;
+            margin-bottom: 14px;
+        }
+
+        .footer-brand p {
+            font-size: 0.85rem;
+            opacity: 0.6;
+            line-height: 1.7;
+            max-width: 280px;
+        }
+
+        .footer-col h4 {
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            opacity: 0.5;
+            margin-bottom: 16px;
+        }
+
+        .footer-col a {
+            display: block;
+            color: var(--nav-text);
+            text-decoration: none;
+            font-size: 0.88rem;
+            opacity: 0.7;
+            margin-bottom: 10px;
+            transition: 0.25s;
+        }
+
+        .footer-col a:hover {
+            opacity: 1;
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: gap;
+        }
+
+        .footer-bottom p {
+            font-size: 0.82rem;
+            opacity: 0.5;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 10px;
+        }
+
+        .footer-social a {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--nav-text);
+            font-size: 1rem;
+            text-decoration: none;
+            transition: 0.25s;
+            opacity: 0.6;
+        }
+
+        .footer-social a:hover {
+            opacity: 1;
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        /* ───── MODAL ───── */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: var(--card);
+            border-radius: 24px;
+            width: 100%;
+            max-width: 400px;
+            border: 1px solid var(--border);
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .modal-head {
+            background: var(--gold);
+            padding: 28px;
+            text-align: center;
+            color: #fff;
+        }
+
+        .modal-head h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 4px;
+        }
+
+        .modal-head p {
+            font-size: 0.82rem;
+            opacity: 0.85;
+        }
+
+        .modal-body {
+            padding: 28px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: #fff;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.25s;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.35);
+        }
+
+        .modal-divider {
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin: 16px 0;
+            position: relative;
+        }
+
+        .modal-divider::before,
+        .modal-divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 38%;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .modal-divider::before {
+            left: 0;
+        }
+
+        .modal-divider::after {
+            right: 0;
+        }
+
+        .social-btn-modal {
+            width: 100%;
+            padding: 11px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.25s;
+            margin-bottom: 10px;
+            font-family: inherit;
+        }
+
+        .google-btn {
+            background: #fff;
+            color: #444;
+            border: 1px solid #e0e0e0;
+        }
+
+        .google-btn:hover {
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+        }
+
+        .fb-btn {
+            background: #1877f2;
+            color: #fff;
+            border: none;
+        }
+
+        .fb-btn:hover {
+            background: #1464d0;
+        }
+
+        .modal-switch {
+            text-align: center;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-top: 16px;
+        }
+
+        .modal-switch span {
+            color: var(--gold);
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* ───── SCROLL ANIMATIONS ───── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 {
+            transition-delay: 0.1s;
+        }
+
+        .reveal-delay-2 {
+            transition-delay: 0.2s;
+        }
+
+        .reveal-delay-3 {
+            transition-delay: 0.3s;
+        }
+
+        /* ───── RESPONSIVE ───── */
+        @media (max-width: 900px) {
+            #hero {
+                flex-direction: column;
+                padding-top: 120px;
+                text-align: center;
+            }
+
+            .hero-text p {
+                max-width: 100%;
+            }
+
+            .hero-cta {
+                justify-content: center;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                display: none;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                padding: 1rem 4%;
+            }
+
+            section {
+                padding: 80px 5%;
+            }
+
+            .avatar-wrap {
+                width: 220px;
+                height: 220px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ═══════════════ HEADER ═══════════════ -->
+    <header>
+        <div class="nav-wrap">
+            <a href="#hero" class="logo">Mahmoud<span>Morsy</span></a>
+            <nav id="mainNav">
+                <a href="#skills" data-en="Skills" data-ar="مهاراتي">Skills</a>
+                <a href="#projects" data-en="Projects" data-ar="مشاريعي">Projects</a>
+                <a href="#about" data-en="About" data-ar="عني">About</a>
+                <a href="#testimonials" data-en="Reviews" data-ar="آراء العملاء">Reviews</a>
+                <a href="#contact" data-en="Contact" data-ar="تواصل">Contact</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="btn-icon" onclick="toggleTheme()" title="Toggle theme" aria-label="Toggle theme">
+                    <i class="uil uil-moon" id="themeIcon"></i>
+                </button>
+                <button class="btn-outline" onclick="toggleLanguage()" id="langBtn"
+                    aria-label="Switch language">عربي</button>
+                <button class="btn-primary" onclick="openModal()" id="loginBtn" data-en="Login"
+                    data-ar="دخول">Login</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ═══════════════ HERO ═══════════════ -->
+    <section id="hero">
+        <div class="hero-text">
+            <div class="hero-tag" data-en="Available for Freelance" data-ar="متاح للعمل الحر">Available for Freelance
+            </div>
+            <h1>
+                Expert <em>Web Designer</em><br>& Data Analyst
+            </h1>
+            <p data-en="I'm Mahmoud Morsy — I craft high-end digital experiences where aesthetics meet data-driven functionality. Over 5 years turning complex data into beautiful, interactive interfaces that businesses love."
+                data-ar="أنا محمود مرسي — أصنع تجارب رقمية راقية حيث يلتقي الجمال بالوظيفة القائمة على البيانات. أكثر من 5 سنوات في تحويل البيانات المعقدة إلى واجهات تفاعلية جميلة.">
+                I'm <strong>Mahmoud Morsy</strong> — I craft high-end digital experiences where aesthetics meet
+                data-driven functionality. Over 5 years turning complex data into beautiful, interactive interfaces that
+                businesses love.
+            </p>
+            <div class="hero-cta">
+                <a href="#projects" class="btn-hero" data-en="View My Work" data-ar="اعمالي">View My Work</a>
+                <a href="#contact" class="btn-hero-ghost" data-en="Hire Me" data-ar="تواصل معي">Hire Me</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="num">50+</div>
+                    <div class="lbl" data-en="Projects Done" data-ar="مشروع منجز">Projects Done</div>
+                </div>
+                <div class="stat-item">
+                    <div class="num">30+</div>
+                    <div class="lbl" data-en="Happy Clients" data-ar="عميل سعيد">Happy Clients</div>
+                </div>
+                <div class="stat-item">
+                    <div class="num">5+</div>
+                    <div class="lbl" data-en="Years Experience" data-ar="سنوات خبرة">Years Experience</div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="avatar-wrap">
+                <div class="avatar-ring"></div>
+                <div class="avatar-ring2"></div>
+                <div class="avatar-box">MM</div>
+            </div>
+            <div class="social-bar">
+                <a href="https://linkedin.com" target="_blank" class="social-link" aria-label="LinkedIn"><i
+                        class="uil uil-linkedin"></i></a>
+                <a href="https://github.com" target="_blank" class="social-link" aria-label="GitHub"><i
+                        class="uil uil-github"></i></a>
+                <a href="https://behance.net" target="_blank" class="social-link" aria-label="Behance"><i
+                        class="uil uil-behance"></i></a>
+                <a href="mailto:mahmoud@example.com" class="social-link" aria-label="Email"><i
+                        class="uil uil-envelope"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════ SKILLS ═══════════════ -->
+    <section id="skills">
+        <div class="section-head reveal">
+            <div class="section-label" data-en="What I Do" data-ar="ما أقدمه">What I Do</div>
+            <h2 class="section-title" data-en="Skills & <em>Expertise</em>" data-ar="المهارات والخبرات">Skills &
+                <em>Expertise</em></h2>
+            <p class="section-sub"
+                data-en="A full toolkit for digital excellence — from pixel-perfect design to insightful data visualization."
+                data-ar="مجموعة أدوات متكاملة للتميز الرقمي — من التصميم الدقيق إلى تصور البيانات.">A full toolkit for
+                digital excellence — from pixel-perfect design to insightful data visualization.</p>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-card reveal reveal-delay-1">
+                <div class="skill-icon"><i class="uil uil-web-grid"></i></div>
+                <h3 data-en="Web Design" data-ar="تصميم المواقع">Web Design</h3>
+                <p data-en="Crafting stunning, responsive interfaces with modern design systems."
+                    data-ar="إنشاء واجهات مذهلة ومتجاوبة بأنظمة تصميم حديثة.">Crafting stunning, responsive interfaces
+                    with modern design systems.</p>
+                <div class="skill-bar">
+                    <div class="skill-bar-fill" style="width:0%" data-width="92%"></div>
+                </div>
+            </div>
+            <div class="skill-card reveal reveal-delay-2">
+                <div class="skill-icon"><i class="uil uil-chart-bar"></i></div>
+                <h3 data-en="Data Analysis" data-ar="تحليل البيانات">Data Analysis</h3>
+                <p data-en="Transforming raw data into actionable insights with Python & Power BI."
+                    data-ar="تحويل البيانات الخام إلى رؤى قابلة للتنفيذ.">Transforming raw data into actionable insights
+                    with Python & Power BI.</p>
+                <div class="skill-bar">
+                    <div class="skill-bar-fill" style="width:0%" data-width="88%"></div>
+                </div>
+            </div>
+            <div class="skill-card reveal reveal-delay-3">
+                <div class="skill-icon"><i class="uil uil-pen"></i></div>
+                <h3 data-en="UI/UX Design" data-ar="تصميم تجربة المستخدم">UI/UX Design</h3>
+                <p data-en="User-centered design with Figma — wireframes to high-fidelity prototypes."
+                    data-ar="تصميم يركز على المستخدم باستخدام Figma.">User-centered design with Figma — wireframes to
+                    high-fidelity prototypes.</p>
+                <div class="skill-bar">
+                    <div class="skill-bar-fill" style="width:0%" data-width="85%"></div>
+                </div>
+            </div>
+            <div class="skill-card reveal reveal-delay-1">
+                <div class="skill-icon"><i class="uil uil-dashboard"></i></div>
+                <h3 data-en="Dashboards" data-ar="لوحات التحكم">Dashboards</h3>
+                <p data-en="Interactive business dashboards with real-time data using Power BI & Tableau."
+                    data-ar="لوحات أعمال تفاعلية مع بيانات في الوقت الفعلي.">Interactive business dashboards with
+                    real-time data.</p>
+                <div class="skill-bar">
+                    <div class="skill-bar-fill" style="width:0%" data-width="90%"></div>
+                </div>
+            </div>
+            <div class="skill-card reveal reveal-delay-2">
+                <div class="skill-icon"><i class="uil uil-code-branch"></i></div>
+                <h3 data-en="Frontend Dev" data-ar="تطوير الواجهات">Frontend Dev</h3>
+                <p data-en="Clean, performant code with HTML, CSS, JavaScript & React."
+                    data-ar="كود نظيف وعالي الأداء باستخدام HTML و CSS و JavaScript.">Clean, performant code with HTML,
+                    CSS, JavaScript & React.</p>
+                <div class="skill-bar">
+                    <div class="skill-bar-fill" style="width:0%" data-width="80%"></div>
+                </div>
+            </div>
+            <div class="skill-card reveal reveal-delay-3">
+                <div class="skill-icon"><i class="uil uil-database"></i></div>
+                <h3 data-en="SQL & Python" data-ar="SQL وبايثون">SQL & Python</h3>
+                <p data-en="Data querying, automation, and machine learning with Python & SQL."
+                    data-ar="استعلام البيانات والأتمتة والتعلم الآلي.">Data querying, automation, and ML pipelines with
+                    Python & SQL.</p>
+                <div class="skill-bar">
+                    <div class="skill-bar-fill" style="width:0%" data-width="83%"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════ PROJECTS ═══════════════ -->
+    <section id="projects">
+        <div class="section-head reveal">
+            <div class="section-label" data-en="Portfolio" data-ar="أعمالي">Portfolio</div>
+            <h2 class="section-title" data-en="Featured <em>Projects</em>" data-ar="المشاريع <em>المميزة</em>">Featured
+                <em>Projects</em></h2>
+            <p class="section-sub"
+                data-en="A selection of recent work that demonstrates the intersection of beautiful design and powerful data."
+                data-ar="مجموعة من الأعمال الحديثة التي تجمع بين التصميم الجميل والبيانات القوية.">A selection of recent
+                work that demonstrates the intersection of beautiful design and powerful data.</p>
+        </div>
+        <div class="projects-grid">
+            <div class="project-card reveal reveal-delay-1">
+                <div class="project-thumb t1">
+                    <div class="project-mock"><i class="uil uil-chart-line"></i></div>
+                </div>
+                <div class="project-tags"><span class="tag">Power BI</span><span class="tag">Dashboard</span><span
+                        class="tag">E-commerce</span></div>
+                <div class="project-body">
+                    <h3 data-en="E-commerce Analytics Dashboard" data-ar="لوحة تحليلات التجارة الإلكترونية">E-commerce
+                        Analytics Dashboard</h3>
+                    <p data-en="Real-time sales dashboard for a major retailer, tracking 2M+ transactions with predictive analytics."
+                        data-ar="لوحة مبيعات في الوقت الفعلي لكبير تجار التجزئة، تتتبع أكثر من 2 مليون معاملة.">
+                        Real-time sales dashboard for a major retailer, tracking 2M+ transactions with predictive
+                        analytics and automated reporting.</p>
+                    <a href="#" class="project-link" data-en="View Project →" data-ar="عرض المشروع →">View Project →</a>
+                </div>
+            </div>
+            <div class="project-card reveal reveal-delay-2">
+                <div class="project-thumb t2">
+                    <div class="project-mock"><i class="uil uil-hospital"></i></div>
+                </div>
+                <div class="project-tags"><span class="tag">UI/UX</span><span class="tag">React</span><span
+                        class="tag">Healthcare</span></div>
+                <div class="project-body">
+                    <h3 data-en="Healthcare Patient Portal" data-ar="بوابة مرضى الرعاية الصحية">Healthcare Patient
+                        Portal</h3>
+                    <p data-en="Full patient management system with appointment booking, lab results, and doctor communication features."
+                        data-ar="نظام إدارة مرضى متكامل مع حجز المواعيد ونتائج المختبر.">Full patient management system
+                        with appointment booking, lab results, and secure doctor communication.</p>
+                    <a href="#" class="project-link" data-en="View Project →" data-ar="عرض المشروع →">View Project →</a>
+                </div>
+            </div>
+            <div class="project-card reveal reveal-delay-3">
+                <div class="project-thumb t3">
+                    <div class="project-mock"><i class="uil uil-building"></i></div>
+                </div>
+                <div class="project-tags"><span class="tag">Python</span><span class="tag">ML</span><span
+                        class="tag">Real Estate</span></div>
+                <div class="project-body">
+                    <h3 data-en="Real Estate Price Predictor" data-ar="متنبئ أسعار العقارات">Real Estate Price Predictor
+                    </h3>
+                    <p data-en="Machine learning model predicting property prices with 94% accuracy using 50+ features and spatial data."
+                        data-ar="نموذج تعلم آلي يتنبأ بأسعار العقارات بدقة 94٪ باستخدام أكثر من 50 متغيراً.">ML model
+                        predicting property prices with 94% accuracy using 50+ features and geospatial data analysis.
+                    </p>
+                    <a href="#" class="project-link" data-en="View Project →" data-ar="عرض المشروع →">View Project →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════ ABOUT ═══════════════ -->
+    <section id="about">
+        <div class="about-grid">
+            <div class="about-visual reveal">
+                <div class="about-stat-card">
+                    <div class="stat-num">50+</div>
+                    <div class="stat-lbl" data-en="Projects Completed" data-ar="مشروع مكتمل">Projects Completed</div>
+                </div>
+                <div class="about-stat-card">
+                    <div class="stat-num">30+</div>
+                    <div class="stat-lbl" data-en="Happy Clients" data-ar="عميل سعيد">Happy Clients</div>
+                </div>
+                <div class="about-stat-card">
+                    <div class="stat-num">5+</div>
+                    <div class="stat-lbl" data-en="Years Experience" data-ar="سنوات خبرة">Years Experience</div>
+                </div>
+                <div class="about-stat-card">
+                    <div class="stat-num">15+</div>
+                    <div class="stat-lbl" data-en="Technologies" data-ar="تقنية تُتقن">Technologies</div>
+                </div>
+            </div>
+            <div class="about-text reveal reveal-delay-2">
+                <div class="section-label" data-en="About Me" data-ar="عني">About Me</div>
+                <h2>The story behind <em>the work</em></h2>
+                <p data-en="I'm Mahmoud Morsy, a Cairo-based Web Designer and Data Analyst with over 5 years of experience helping businesses make sense of their data and build exceptional digital products."
+                    data-ar="أنا محمود مرسي، مصمم مواقع ومحلل بيانات مقيم في القاهرة، مع أكثر من 5 سنوات من الخبرة في مساعدة الشركات على فهم بياناتها.">
+                    I'm Mahmoud Morsy, a Cairo-based Web Designer and Data Analyst with over 5 years of experience
+                    helping businesses make sense of their data and build exceptional digital products.
+                </p>
+                <p data-en="My approach combines the precision of data analysis with the creativity of design — delivering solutions that are not just beautiful, but genuinely useful and insight-driven."
+                    data-ar="يجمع نهجي بين دقة تحليل البيانات وإبداع التصميم، لتقديم حلول ليست فقط جميلة، بل مفيدة فعلاً وقائمة على الرؤية.">
+                    My approach combines the precision of data analysis with the creativity of design — delivering
+                    solutions that are not just beautiful, but genuinely useful and insight-driven.
+                </p>
+                <a href="#" class="cv-btn" download data-en="Download CV" data-ar="تحميل السيرة الذاتية">
+                    <i class="uil uil-download-alt"></i>
+                    <span data-en="Download CV" data-ar="تحميل السيرة الذاتية">Download CV</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════ TESTIMONIALS ═══════════════ -->
+    <section id="testimonials">
+        <div class="section-head reveal">
+            <div class="section-label" data-en="Client Reviews" data-ar="آراء العملاء">Client Reviews</div>
+            <h2 class="section-title" data-en="What Clients <em>Say</em>" data-ar="ماذا يقول <em>العملاء</em>">What
+                Clients <em>Say</em></h2>
+            <p class="section-sub"
+                data-en="Don't just take my word for it — hear from those I've had the pleasure of working with."
+                data-ar="لا تأخذ كلمتي فقط — اسمع ممن عملت معهم.">Don't just take my word for it — hear from those I've
+                had the pleasure of working with.</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testi-card reveal reveal-delay-1">
+                <div class="stars">★★★★★</div>
+                <div class="testi-quote">"</div>
+                <p class="testi-text"
+                    data-en="Mahmoud transformed our messy data into a stunning Power BI dashboard. Our team now makes decisions in minutes instead of days. Exceptional work."
+                    data-ar="حوّل محمود بياناتنا الفوضوية إلى لوحة Power BI مذهلة. فريقنا الآن يتخذ قرارات في دقائق بدلاً من أيام.">
+                    Mahmoud transformed our messy data into a stunning Power BI dashboard. Our team now makes decisions
+                    in minutes instead of days. Exceptional work.</p>
+                <div class="testi-author">
+                    <div class="testi-avatar">AK</div>
+                    <div class="testi-info">
+                        <strong>Ahmed Khalil</strong>
+                        <span>CEO, TechVenture Egypt</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testi-card reveal reveal-delay-2">
+                <div class="stars">★★★★★</div>
+                <div class="testi-quote">"</div>
+                <p class="testi-text"
+                    data-en="The patient portal Mahmoud designed exceeded all our expectations. Clean, intuitive, and patients love using it. Delivered on time and within budget."
+                    data-ar="بوابة المرضى التي صممها محمود تجاوزت كل توقعاتنا. نظيفة وبديهية والمرضى يحبون استخدامها.">
+                    The patient portal Mahmoud designed exceeded all our expectations. Clean, intuitive, and patients
+                    love using it. Delivered on time and within budget.</p>
+                <div class="testi-author">
+                    <div class="testi-avatar">SR</div>
+                    <div class="testi-info">
+                        <strong>Sara Rashad</strong>
+                        <span>Director, MediCare Clinics</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testi-card reveal reveal-delay-3">
+                <div class="stars">★★★★★</div>
+                <div class="testi-quote">"</div>
+                <p class="testi-text"
+                    data-en="Outstanding designer with a rare ability to understand both data and aesthetics. The real estate predictor tool saved us countless hours of manual valuation."
+                    data-ar="مصمم متميز بقدرة نادرة على فهم كل من البيانات والجماليات. أداة التنبؤ بالعقارات وفّرت علينا ساعات لا تحصى.">
+                    Outstanding designer with a rare ability to understand both data and aesthetics. The real estate
+                    predictor tool saved us countless hours of manual valuation.</p>
+                <div class="testi-author">
+                    <div class="testi-avatar">MH</div>
+                    <div class="testi-info">
+                        <strong>Mohamed Hassan</strong>
+                        <span>Founder, PropTech Arabia</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════ CONTACT ═══════════════ -->
+    <section id="contact">
+        <div class="contact-grid">
+            <div class="reveal">
+                <div class="section-label" data-en="Get In Touch" data-ar="تواصل معي">Get In Touch</div>
+                <div class="contact-info">
+                    <h2>Let's work <em>together</em></h2>
+                    <p data-en="Have a project in mind or just want to chat? I'd love to hear from you. I typically respond within 24 hours."
+                        data-ar="هل لديك مشروع في ذهنك أو تريد فقط الدردشة؟ يسعدني سماعك. عادةً ما أرد خلال 24 ساعة.">
+                        Have a project in mind or just want to chat? I'd love to hear from you. I typically respond
+                        within 24 hours.</p>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="uil uil-envelope"></i></div>
+                        <div>
+                            <div class="ci-label" data-en="Email" data-ar="البريد الإلكتروني">Email</div>
+                            <div class="ci-value">mahmoud@example.com</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="uil uil-phone"></i></div>
+                        <div>
+                            <div class="ci-label" data-en="Phone" data-ar="الهاتف">Phone</div>
+                            <div class="ci-value">+20 100 000 0000</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="uil uil-map-marker"></i></div>
+                        <div>
+                            <div class="ci-label" data-en="Location" data-ar="الموقع">Location</div>
+                            <div class="ci-value" data-en="Cairo, Egypt" data-ar="القاهرة، مصر">Cairo, Egypt</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form reveal reveal-delay-2">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label data-en="FIRST NAME" data-ar="الاسم الأول">FIRST NAME</label>
+                        <input type="text" class="form-input" id="fname" placeholder="Ahmed">
+                    </div>
+                    <div class="form-group">
+                        <label data-en="LAST NAME" data-ar="اسم العائلة">LAST NAME</label>
+                        <input type="text" class="form-input" id="lname" placeholder="Khalil">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label data-en="EMAIL ADDRESS" data-ar="البريد الإلكتروني">EMAIL ADDRESS</label>
+                    <input type="email" class="form-input" id="cemail" placeholder="ahmed@example.com">
+                </div>
+                <div class="form-group">
+                    <label data-en="SUBJECT" data-ar="الموضوع">SUBJECT</label>
+                    <input type="text" class="form-input" id="csubject" placeholder="Project Discussion">
+                </div>
+                <div class="form-group">
+                    <label data-en="MESSAGE" data-ar="الرسالة">MESSAGE</label>
+                    <textarea class="form-input" id="cmessage" placeholder="Tell me about your project..."></textarea>
+                </div>
+                <button class="form-submit" onclick="sendMessage()" id="submitBtn">
+                    <i class="uil uil-message"></i>
+                    <span data-en="Send Message" data-ar="إرسال الرسالة">Send Message</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════ FOOTER ═══════════════ -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="#hero" class="logo">Mahmoud<span>Morsy</span></a>
+                <p data-en="Web Designer & Data Analyst crafting digital experiences that matter. Based in Cairo, available worldwide."
+                    data-ar="مصمم مواقع ومحلل بيانات يصنع تجارب رقمية مميزة. مقيم في القاهرة، متاح عالمياً.">Web
+                    Designer & Data Analyst crafting digital experiences that matter. Based in Cairo, available
+                    worldwide.</p>
+            </div>
+            <div class="footer-col">
+                <h4 data-en="Navigation" data-ar="التنقل">Navigation</h4>
+                <a href="#skills" data-en="Skills" data-ar="مهاراتي">Skills</a>
+                <a href="#projects" data-en="Projects" data-ar="مشاريعي">Projects</a>
+                <a href="#about" data-en="About" data-ar="عني">About</a>
+                <a href="#testimonials" data-en="Reviews" data-ar="آراء العملاء">Reviews</a>
+                <a href="#contact" data-en="Contact" data-ar="تواصل">Contact</a>
+            </div>
+            <div class="footer-col">
+                <h4 data-en="Services" data-ar="الخدمات">Services</h4>
+                <a href="#" data-en="Web Design" data-ar="تصميم مواقع">Web Design</a>
+                <a href="#" data-en="Data Analysis" data-ar="تحليل بيانات">Data Analysis</a>
+                <a href="#" data-en="UI/UX Design" data-ar="تصميم تجربة المستخدم">UI/UX Design</a>
+                <a href="#" data-en="BI Dashboards" data-ar="لوحات BI">BI Dashboards</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© <span id="year"></span> Mahmoud Morsy. <span data-en="All rights reserved."
+                    data-ar="جميع الحقوق محفوظة.">All rights reserved.</span></p>
+            <div class="footer-social">
+                <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn"><i
+                        class="uil uil-linkedin"></i></a>
+                <a href="https://github.com" target="_blank" aria-label="GitHub"><i class="uil uil-github"></i></a>
+                <a href="https://behance.net" target="_blank" aria-label="Behance"><i class="uil uil-behance"></i></a>
+                <a href="mailto:mahmoud@example.com" aria-label="Email"><i class="uil uil-envelope"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ═══════════════ LOGIN MODAL ═══════════════ -->
+    <div class="modal" id="loginModal" role="dialog" aria-labelledby="modalTitle" aria-modal="true">
+        <div class="modal-box">
+            <div class="modal-head">
+                <button class="modal-close" onclick="closeModal()" aria-label="Close">✕</button>
+                <h2 id="modalTitle" data-en="Welcome Back" data-ar="مرحباً بعودتك">Welcome Back</h2>
+                <p data-en="Sign in to your account" data-ar="سجّل الدخول إلى حسابك">Sign in to your account</p>
+            </div>
+            <div class="modal-body">
+                <div id="loginView">
+                    <div class="form-group">
+                        <label data-en="EMAIL ADDRESS" data-ar="البريد الإلكتروني">EMAIL ADDRESS</label>
+                        <input type="email" class="form-input" id="mEmail" placeholder="your@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label data-en="PASSWORD" data-ar="كلمة المرور">PASSWORD</label>
+                        <input type="password" class="form-input" id="mPass" placeholder="••••••••">
+                    </div>
+                    <button class="btn-primary" onclick="handleLogin()"
+                        style="width:100%;padding:12px;font-size:0.9rem;" id="loginSubmitBtn" data-en="Sign In"
+                        data-ar="دخول">Sign In</button>
+                    <div class="modal-divider" data-en="OR CONTINUE WITH" data-ar="أو تابع بـ">OR CONTINUE WITH</div>
+                    <button class="social-btn-modal google-btn" onclick="handleSocialLogin('Google')">
+                        <i class="uil uil-google"></i> <span data-en="Continue with Google"
+                            data-ar="تابع مع جوجل">Continue with Google</span>
+                    </button>
+                    <button class="social-btn-modal fb-btn" onclick="handleSocialLogin('Facebook')">
+                        <i class="uil uil-facebook"></i> <span data-en="Continue with Facebook"
+                            data-ar="تابع مع فيسبوك">Continue with Facebook</span>
+                    </button>
+                    <div class="modal-switch">
+                        <span data-en="Don't have an account? " data-ar="ليس لديك حساب؟ ">Don't have an account? </span>
+                        <span onclick="switchToRegister()" data-en="Sign Up" data-ar="سجّل">Sign Up</span>
+                    </div>
+                </div>
+                <div id="successView" style="display:none;text-align:center;padding:20px 0">
+                    <div style="font-size:3.5rem;margin-bottom:12px">✅</div>
+                    <h3 style="margin-bottom:8px" data-en="Welcome, Mahmoud!" data-ar="مرحباً، محمود!">Welcome, Mahmoud!
+                    </h3>
+                    <p style="color:var(--text-muted);font-size:0.88rem" data-en="Logged in successfully."
+                        data-ar="تم تسجيل الدخول بنجاح.">Logged in successfully.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast"><i class="uil uil-check-circle"></i> <span id="toastMsg"></span></div>
+
+    <script>
+        // Year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // ── Theme
+        function toggleTheme() {
+            document.body.classList.toggle('dark');
+            const icon = document.getElementById('themeIcon');
+            icon.className = document.body.classList.contains('dark') ? 'uil uil-sun' : 'uil uil-moon';
+            localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+        }
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark');
+            document.getElementById('themeIcon').className = 'uil uil-sun';
+        }
+
+        // ── Language
+        let lang = 'en';
+        function toggleLanguage() {
+            lang = lang === 'en' ? 'ar' : 'en';
+            const isAr = lang === 'ar';
+            document.body.classList.toggle('rtl', isAr);
+            document.documentElement.setAttribute('lang', lang);
+            document.documentElement.setAttribute('dir', isAr ? 'rtl' : 'ltr');
+            document.getElementById('langBtn').textContent = isAr ? 'English' : 'عربي';
+            document.querySelectorAll('[data-' + lang + ']').forEach(el => {
+                const val = el.getAttribute('data-' + lang);
+                if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                    el.placeholder = val;
+                } else if (val.includes('<em>')) {
+                    el.innerHTML = val;
+                } else {
+                    el.textContent = val;
+                }
+            });
+        }
+
+        // ── Modal
+        function openModal() {
+            document.getElementById('loginModal').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeModal() {
+            document.getElementById('loginModal').classList.remove('open');
+            document.body.style.overflow = '';
+            setTimeout(() => {
+                document.getElementById('loginView').style.display = 'block';
+                document.getElementById('successView').style.display = 'none';
+                document.getElementById('mEmail').value = '';
+                document.getElementById('mPass').value = '';
+            }, 400);
+        }
+        document.getElementById('loginModal').addEventListener('click', function (e) {
+            if (e.target === this) closeModal();
+        });
+
+        function handleLogin() {
+            const email = document.getElementById('mEmail').value.trim();
+            const pass = document.getElementById('mPass').value.trim();
+            if (!email || !pass) { showToast('Please fill all fields'); return; }
+            if (!email.includes('@')) { showToast('Please enter a valid email'); return; }
+            const btn = document.getElementById('loginSubmitBtn');
+            btn.textContent = 'Signing in...';
+            btn.disabled = true;
+            setTimeout(() => {
+                document.getElementById('loginView').style.display = 'none';
+                document.getElementById('successView').style.display = 'block';
+                setTimeout(closeModal, 2500);
+            }, 1200);
+        }
+
+        function handleSocialLogin(platform) {
+            showToast('Redirecting to ' + platform + '...');
+            setTimeout(closeModal, 1500);
+        }
+
+        function switchToRegister() {
+            showToast('Registration coming soon!');
+        }
+
+        // ── Contact form
+        function sendMessage() {
+            const fname = document.getElementById('fname').value.trim();
+            const email = document.getElementById('cemail').value.trim();
+            const msg = document.getElementById('cmessage').value.trim();
+            if (!fname || !email || !msg) { showToast('Please fill required fields'); return; }
+            if (!email.includes('@')) { showToast('Please enter a valid email'); return; }
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="uil uil-spinner-alt" style="animation:spin .8s linear infinite"></i> Sending...';
+            setTimeout(() => {
+                btn.innerHTML = '<i class="uil uil-check"></i> Message Sent!';
+                btn.style.background = '#27ae60';
+                showToast('Message sent successfully! I\'ll reply within 24 hours.');
+                document.getElementById('fname').value = '';
+                document.getElementById('lname').value = '';
+                document.getElementById('cemail').value = '';
+                document.getElementById('csubject').value = '';
+                document.getElementById('cmessage').value = '';
+                setTimeout(() => {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="uil uil-message"></i> Send Message';
+                    btn.style.background = '';
+                }, 4000);
+            }, 1400);
+        }
+
+        // ── Toast
+        function showToast(msg, duration = 3500) {
+            const t = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), duration);
+        }
+
+        // ── Scroll reveal
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // ── Skill bar animation
+        const skillObs = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+                        bar.style.width = bar.getAttribute('data-width');
+                    });
+                    skillObs.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.3 });
+        document.querySelectorAll('#skills').forEach(el => skillObs.observe(el));
+
+        // ── Enter key for login
+        document.getElementById('mPass').addEventListener('keydown', e => { if (e.key === 'Enter') handleLogin(); });
+
+        // ── Escape key close modal
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+    </script>
+
+    <style>
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+
+</body>
+
+</html>
